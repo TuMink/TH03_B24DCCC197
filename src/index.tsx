@@ -1,19 +1,30 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+// file: index.tsx (CODE CHUẨN - Sửa lại file này)
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import "./index.css";
+import App from "./App";
+import reportWebVitals from "./reportWebVitals";
+
+// 1. Import 2 thứ còn thiếu
+import { BrowserRouter } from "react-router-dom";
+import { ProductProvider } from "./context/ProductContext";
 
 const root = ReactDOM.createRoot(
-  document.getElementById('root') as HTMLElement
+  document.getElementById("root") as HTMLElement
 );
+
+// 2. Sửa lại hàm render()
 root.render(
   <React.StrictMode>
-    <App />
+    {/* 3. Bọc BrowserRouter ngoài cùng */}
+    <BrowserRouter>
+      {/* 4. Bọc ProductProvider bên trong */}
+      <ProductProvider>
+        <App />
+      </ProductProvider>
+    </BrowserRouter>
   </React.StrictMode>
 );
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
